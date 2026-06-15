@@ -215,6 +215,55 @@ Current weather information for California...
 * FastAPI integration
 * Additional MCP tools
 * CI/CD using GitHub Actions
+## CI/CD Workflow
+
+This project uses GitHub Actions for Continuous Integration (CI) to automatically validate code quality on every push and pull request.
+
+### Workflow Pipeline
+
+```text
+Push/Pull Request
+       ↓
+Checkout Code
+       ↓
+Setup Python
+       ↓
+Install Dependencies
+       ↓
+Syntax Validation
+       ↓
+Run Unit Tests
+       ↓
+Build Application
+```
+
+### GitHub Actions Workflow
+
+The workflow performs the following tasks:
+
+* Checks out the latest source code
+* Sets up Python 3.12
+* Installs project dependencies
+* Validates Python syntax using `compileall`
+* Runs automated tests using `pytest`
+* Builds and validates the application
+
+### Benefits
+
+* Early detection of syntax errors
+* Automated test execution
+* Consistent build process
+* Improved code quality
+* Faster feedback for developers
+
+### Workflow File Location
+
+```text
+.github/
+└── workflows/
+    └── ci.yml
+```
+
 
 ---
 

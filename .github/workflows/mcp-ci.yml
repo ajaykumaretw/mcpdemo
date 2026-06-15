@@ -1,43 +1,59 @@
+# Workflow name displayed in GitHub Actions tab
 name: FastAPI CI
 
+# Events that trigger the workflow
 on:
+  # Run workflow when code is pushed to main branch
   push:
     branches:
       - main
+
+  # Run workflow when a pull request targets main branch
   pull_request:
     branches:
       - main
 
 jobs:
+  # Job name
   build-test:
+    # GitHub-hosted runner
     runs-on: ubuntu-latest
 
     steps:
+      # Download repository code to runner
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      # Install Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
+      # Install project dependencies
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      # Check all Python files for syntax errors
       - name: Check Python Syntax
         run: |
           python -m compileall .
 
+      # Install pytest framework
       - name: Install Test Dependencies
         run: |
           pip install pytest
 
+      # Execute all test cases
       - name: Run Tests
         run: |
           pytest
 
+      # Build step (placeholder)
+      # In real projects, this may build a Docker image
+      # or package the application
       - name: Build Project
         run: |
           echo "Build Successful"
